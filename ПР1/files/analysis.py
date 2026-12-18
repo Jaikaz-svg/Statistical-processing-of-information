@@ -187,7 +187,6 @@ counts = df['IncomeGroup'].value_counts()[['High income', 'Upper middle income',
 plt.figure(figsize=(7, 5))
 plt.pie(counts, autopct='%1.1f%%', startangle=90)
 plt.legend(['Высокий доход', 'Доход выше среднего', 'Доход ниже среднего', 'Низкий доход'], title='Группа доходов', loc='center left', bbox_to_anchor=(1, 0.5))
-plt.savefig('pie_income.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # столбчатая диаграмма: средняя продолжительность жизни по регионам
@@ -199,7 +198,6 @@ plt.xticks(rotation=30, ha='right')
 plt.xlabel('Регион')
 plt.ylabel('Лет')
 plt.legend()
-plt.savefig('bar_region.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # гистограмма частот
@@ -208,7 +206,6 @@ plt.hist(x, bins=edges[:-1].tolist() + [x.max()], edgecolor='white', label='Чи
 plt.xlabel('Ожидаемая продолжительность жизни при рождении, лет')
 plt.ylabel('Число стран')
 plt.legend()
-plt.savefig('hist_freq.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # гистограмма плотности + нормальная кривая + ядерная оценка
@@ -220,7 +217,6 @@ plt.plot(xs, kde(xs), color='green', linestyle='--', label='Ядерная оц�
 plt.xlabel('Ожидаемая продолжительность жизни, лет')
 plt.ylabel('Плотность вероятности')
 plt.legend()
-plt.savefig('density.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # Q-Q график
@@ -229,14 +225,12 @@ stats.probplot(x, dist='norm', plot=plt)
 plt.title('Q–Q график')
 plt.xlabel('Теоретические квантили')
 plt.ylabel('Выборочные квантили, лет')
-plt.savefig('qq.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # ящик с усами для всей выборки
 plt.figure(figsize=(8.5, 3.6))
 plt.boxplot(x, vert=False)
 plt.xlabel('Ожидаемая продолжительность жизни, лет')
-plt.savefig('box_all.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # ящик с усами и скрипичная диаграмма по группам дохода
@@ -251,14 +245,12 @@ plt.violinplot(groups_inc, showmedians=True)
 plt.xticks([1, 2, 3, 4], ['Низкий', 'Ниже среднего', 'Выше среднего', 'Высокий'])
 plt.title('Скрипичная диаграмма')
 plt.xlabel('Группа доходов')
-plt.savefig('box_violin.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # ящики по регионам
 plt.figure(figsize=(9, 5.5))
 plt.boxplot(groups, vert=False, tick_labels=regions)
 plt.xlabel('Ожидаемая продолжительность жизни, лет')
-plt.savefig('box_region.png', dpi=200, bbox_inches='tight')
 plt.show()
 
 # сравнение 1990 и 2024
@@ -267,5 +259,4 @@ plt.hist([a0, a1], bins=np.arange(25, 90, 5), label=['1990 г.', '2024 г.'])
 plt.xlabel('Ожидаемая продолжительность жизни, лет')
 plt.ylabel('Число стран')
 plt.legend()
-plt.savefig('cmp.png', dpi=200, bbox_inches='tight')
 plt.show()
